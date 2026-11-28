@@ -26,12 +26,22 @@ A lightweight Java utility that converts standard English text into basic **Leet
 
 ### Prerequisites
 - Java Development Kit (JDK) 8 or higher
-
+  
 ### Running the Code
 
-1. **Save the file** as `LeetTranslator.java`.
-2. **Compile** the program:
-   
-javac LeetTranslator.java LeetTranslatorTest.java
+1. **Compile the source and test files:**
+   ```bash
+   javac LeetTranslator.java LeetTranslatorTest.java
+   ```
 
+2. **Run the translator demo:**
+   ```bash
+   java LeetTranslator
+   ```
+
+3. **Run the unit tests:**
+   ```bash
+   java LeetTranslatorTest
+
+   
 
