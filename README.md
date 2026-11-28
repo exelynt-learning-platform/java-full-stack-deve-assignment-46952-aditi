@@ -40,3 +40,10 @@ A lightweight Java utility that converts standard English text into basic **Leet
    ```bash
    java LeetTranslator
    ```
+
+## Collaboration & PR Workflow
+
+1. **Feature Branch:** Created a dedicated feature branch from `main` for development.
+2. **Pull Request:** Opened a PR with a clear summary of changes and edge-case verification.
+3. **Self-Review & Follow-up:** Added an inline review comment on `Files changed` and pushed a follow-up commit to complete the `README.md`.
+4. **Merge & Cleanup:** Merged the PR into `main` and deleted the feature branch.
