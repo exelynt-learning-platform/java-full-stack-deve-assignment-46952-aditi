@@ -26,7 +26,7 @@ A lightweight Java utility that converts standard English text into basic **Leet
 
 ### Prerequisites
 - Java Development Kit (JDK) 8 or higher
-
+  
 ### Running the Code
 
 1. **Save the file** as `LeetTranslator.java`.
