@@ -29,19 +29,21 @@ A lightweight Java utility that converts standard English text into basic **Leet
   
 ### Running the Code
 
-1. **Compile the source and test files:**
+1. **Save the file** as `LeetTranslator.java`.
+
+2. **Compile** the program:
    ```bash
-   javac LeetTranslator.java LeetTranslatorTest.java
+   javac LeetTranslator.java
    ```
 
-2. **Run the translator demo:**
+3. **Run** the compiled class:
    ```bash
    java LeetTranslator
    ```
 
-3. **Run the unit tests:**
-   ```bash
-   java LeetTranslatorTest
-   ```
-   
+## Collaboration & PR Workflow
 
+1. **Feature Branch:** Created a dedicated feature branch from `main` for development.
+2. **Pull Request:** Opened a PR with a clear summary of changes and edge-case verification.
+3. **Self-Review & Follow-up:** Added an inline review comment on `Files changed` and pushed a follow-up commit to complete the `README.md`.
+4. **Merge & Cleanup:** Merged the PR into `main` and deleted the feature branch.
