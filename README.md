@@ -42,6 +42,6 @@ A lightweight Java utility that converts standard English text into basic **Leet
 3. **Run the unit tests:**
    ```bash
    java LeetTranslatorTest
-
+   ```
    
 
