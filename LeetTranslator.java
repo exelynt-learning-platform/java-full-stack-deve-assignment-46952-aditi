@@ -9,6 +9,7 @@ public class LeetTranslator {
         StringBuilder result = new StringBuilder();
 
         for (char letter : message.toCharArray()) {
+            
             switch (Character.toUpperCase(letter)) {
                 case 'A': result.append('4'); break;
                 case 'E': result.append('3'); break;
