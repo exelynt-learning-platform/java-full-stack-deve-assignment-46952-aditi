@@ -47,3 +47,12 @@ A lightweight Java utility that converts standard English text into basic **Leet
 2. **Pull Request:** Opened a PR with a clear summary of changes and edge-case verification.
 3. **Self-Review & Follow-up:** Added an inline review comment on `Files changed` and pushed a follow-up commit to complete the `README.md`.
 4. **Merge & Cleanup:** Merged the PR into `main` and deleted the feature branch.
+
+## Git Workflow & Assignment Deliverables
+
+- **Repository Profile README:** Created and published on my GitHub profile repository.
+- **Pull Requests Merged:**
+  1. PR #1 (`feature/leet-translator`): Implemented the initial `LeetTranslator` class and core conversion logic.
+  2. PR #2 (`fix/edge-cases`): Added `null`/empty input guards and verified punctuation handling.
+  3. PR #3 (`docs/update-readme`): Added header output, documented edge cases, and finalized `README.md`.
+- **Tag & Release:** Tagged commit on `main` and published release `v1.0.0`.
