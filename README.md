@@ -31,6 +31,7 @@ A lightweight Java utility that converts standard English text into basic **Leet
 
 1. **Save the file** as `LeetTranslator.java`.
 2. **Compile** the program:
-   ```bash
-   javac LeetTranslator.java LeetTranslatorTest.java
+   
+javac LeetTranslator.java LeetTranslatorTest.java
+
 
