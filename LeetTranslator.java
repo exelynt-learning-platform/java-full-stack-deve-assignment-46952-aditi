@@ -20,10 +20,12 @@ public class LeetTranslator {
                 default:  result.append(letter);
             }
         }
+        
         return result.toString();
     }
 
     public static void main(String[] args) {
+        System.out.println("Leet Translator");
         System.out.println(toLeetSpeak("Access Granted!")); 
         System.out.println(toLeetSpeak("Meet at midnight"));
         System.out.println(toLeetSpeak(null));               
