@@ -22,16 +22,26 @@ public class TicTacToe {
 
             while (moves < MAX_MOVES) {
                 printBoard();
-                System.out.print("Player " + currentPlayer + ", enter a slot (1-" + MAX_MOVES + "): ");
+                System.out.print("Player " + currentPlayer + ", enter a slot (1-" + MAX_MOVES + ") or 'q' to quit: ");
 
-                if (!scanner.hasNextInt()) {
-                    System.out.println("Invalid input. Enter a number.");
-                    scanner.nextLine();
-                    continue;
+                if (!scanner.hasNextLine()) {
+                    System.out.println("\nInput stream ended. Exiting game.");
+                    return;
                 }
 
-                int slot = scanner.nextInt();
-                scanner.nextLine();
+                String input = scanner.nextLine().trim();
+                if (input.equalsIgnoreCase("q")) {
+                    System.out.println("Player " + currentPlayer + " quit the game.");
+                    return;
+                }
+
+                int slot;
+                try {
+                    slot = Integer.parseInt(input);
+                } catch (NumberFormatException e) {
+                    System.out.println("Invalid input. Enter a number (1-" + MAX_MOVES + ") or 'q' to quit.");
+                    continue;
+                }
 
                 if (slot < 1 || slot > MAX_MOVES) {
                     System.out.println("Out of range. Choose 1-" + MAX_MOVES + ".");
@@ -83,8 +93,11 @@ public class TicTacToe {
     }
 
     private void printBoard() {
-        for (char[] row : board) {
-            System.out.println(" " + row[0] + " | " + row[1] + " | " + row[2]);
+        for (int r = 0; r < BOARD_SIZE; r++) {
+            System.out.println(" " + board[r][0] + " | " + board[r][1] + " | " + board[r][2]);
+            if (r < BOARD_SIZE - 1) {
+                System.out.println("---+---+---");
+            }
         }
     }
 
