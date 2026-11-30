@@ -1,43 +1,64 @@
 # Java Full-Stack Development Assignment — GitHub & Remote Repositories
-# Java Tic-Tac-Toe (2D)
-
-This repository contains the completed assignment demonstrating Git remote setup, multi-branch pushing, cloning into a secondary directory, making remote updates, and pulling changes back into the original working directory.
-A lightweight, console-based **2D Tic-Tac-Toe** game written in Java using a `3×3` character grid (`char[][]`).
-
----
-## Features
 
 ## Project Overview
-- **Zero External Dependencies:** Uses only standard Java (`java.util.Scanner`).
-- **Input Validation:** Safely handles non-numeric input, out-of-range numbers (`< 1` or `> 9`), and already-occupied slots.
-- **2D Grid Logic:** Maps slot numbers `1–9` directly to row (`slot / 3`) and column (`slot % 3`) coordinates.
-- **Win & Draw Detection:** Checks all rows, columns, and diagonals after every move, declaring a draw after 9 moves if no player wins.
+
+This repository contains the completed assignment demonstrating Git remote setup, multi-branch pushing, cloning into a secondary directory, making remote updates, and pulling changes back into the original working directory, along with a lightweight, console-based **Tic-Tac-Toe** game written in Java using a `3×3` character grid (`char[][]`).
 
 ### `TicTacToe.java`
-A console-based two-player Tic-Tac-Toe game built with object-oriented encapsulation, named constants (`BOARD_SIZE`, `MAX_MOVES`), input validation (handling out-of-range numbers, non-numeric inputs, taken slots, and `EOF` input stream termination), formatted 3x3 grid dividers, and a `'q'` quit option.
-## Prerequisites
+A console-based two-player Tic-Tac-Toe game built with object-oriented encapsulation, named constants (`BOARD_SIZE`, `MAX_MOVES`), input validation (handling out-of-range numbers, non-numeric inputs, taken slots, and `EOF` input stream termination), formatted `3×3` grid dividers, and a `'q'` quit option.
 
 ---
-- **Java Development Kit (JDK)** 8 or higher installed on your system.
+
+## Features
+
+- **Zero External Dependencies:** Uses only standard Java (`java.util.Scanner`).
+- **Input Validation:** Safely handles non-numeric input, out-of-range numbers (`< 1` or `> 9`), already-occupied slots, and `EOF` stream termination.
+- **Grid Coordinate Mapping:** Maps slot numbers `1–9` directly to row (`(slot - 1) / 3`) and column (`(slot - 1) % 3`) coordinates.
+- **Win & Draw Detection:** Checks all rows, columns, and diagonals after every move, declaring a draw after 9 moves if no player wins.
+- **Quit Option:** Allows either player to exit cleanly mid-game by entering `'q'`.
+
+---
 
 ## Prerequisites & Running the Code
-## How to Run
 
-- **Java Development Kit (JDK):** Version 8 or higher
-1. **Save the code** as `TicTacToe2D.java`.
+### Prerequisites
+- **Java Development Kit (JDK)** 8 or higher installed on your system.
+
+### Compile & Run
+1. **Save the code** as `TicTacToe.java`.
 2. **Compile the program** in your terminal:
    ```bash
-   javac TicTacToe2D.java
+   javac TicTacToe.java
    ```
 3. **Run the game:**
    ```bash
-   java TicTacToe2D
+   java TicTacToe
    ```
 
-### Compile & Run
-```bash
-javac TicTacToe.java
-java TicTacToe
+---
+
+## How to Play
+
+Players **`X`** and **`O`** take turns selecting an open slot from **`1` to `9`** (or **`q`** to quit):
+
+```text
+ 1 | 2 | 3 
+---+---+---
+ 4 | 5 | 6 
+---+---+---
+ 7 | 8 | 9 
+```
+
+- The first player to align three matching symbols horizontally, vertically, or diagonally wins.
+- If all 9 slots are filled with no winner, the game ends in a draw.
+
+---
+
+## Project Structure
+
+```text
+├── TicTacToe.java      # Main Tic-Tac-Toe source code
+└── README-TTT.md       # Project documentation
 ```
 
 ---
@@ -54,12 +75,10 @@ java TicTacToe
 ```bash
 # Verify remote repository connection
 git remote -v
-## How to Play
 
 # Push main assignment branch
 git checkout github-remote-repositories-week1-41
 git push -u origin github-remote-repositories-week1-41
-Players **`X`** and **`O`** take turns selecting an open slot from **`1` to `9`**:
 
 # Push first feature branch
 git checkout -b feature-1
@@ -69,12 +88,6 @@ git push -u origin feature-1
 git checkout github-remote-repositories-week1-41
 git checkout -b feature-2
 git push -u origin feature-2
-```text
- 1 | 2 | 3
----+---+---
- 4 | 5 | 6
----+---+---
- 7 | 8 | 9
 ```
 
 ### 3. Clone into a New Folder, Make a Change & Push
@@ -83,8 +96,6 @@ git push -u origin feature-2
 cd ..
 git clone https://github.com one-clone-2
 cd one-clone-2
-- First player to align three matching symbols horizontally, vertically, or diagonally wins.
-- If all 9 slots are filled with no winner, the game ends in a draw.
 
 # Switch to the assignment branch, make an edit, commit, and push
 git checkout github-remote-repositories-week1-41
@@ -93,7 +104,6 @@ git add notes.txt
 git commit -m "docs: add notes from cloned folder"
 git push origin github-remote-repositories-week1-41
 ```
-## Project Structure
 
 ### 4. Pull the Change Back into Original Folder
 ```bash
@@ -101,14 +111,12 @@ git push origin github-remote-repositories-week1-41
 cd ../java-full-stack-deve-assignment-46952-aditi
 git checkout github-remote-repositories-week1-41
 git pull origin github-remote-repositories-week1-41
-```text
-├── TicTacToe2D.java   # Main 2D Tic-Tac-Toe source code
-└── README-TTT.md      # Project documentation
 ```
 
 ---
 
 ## Commit History Summary
+
 - `feat: add TicTacToe game with input validation and win detection`
 - `fix: handle EOF input stream, add quit option ('q'), and format board grid`
 - `docs: add notes from cloned folder`
