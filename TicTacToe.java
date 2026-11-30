@@ -1,37 +1,79 @@
 import java.util.Scanner;
 
-public class TicTacToe {
+public class TicTacToe2D {
     private static final int BOARD_SIZE = 3;
-    private static final int MAX_MOVES = BOARD_SIZE * BOARD_SIZE;
+    private static final int MAX_MOVES = 9;
 
     private final char[][] board;
     private char currentPlayer;
+    private int moveCount;
 
-    public TicTacToe() {
-        this.board = new char[][] {
-            {'1', '2', '3'},
-            {'4', '5', '6'},
-            {'7', '8', '9'}
-        };
-        this.currentPlayer = 'X';
+    public TicTacToe2D() {
+        board = new char[BOARD_SIZE][BOARD_SIZE];
+        currentPlayer = 'X';
+        moveCount = 0;
+        initializeBoard();
+    }
+
+    private void initializeBoard() {
+        char slot = '1';
+        for (int r = 0; r < BOARD_SIZE; r++) {
+            for (int c = 0; c < BOARD_SIZE; c++) {
+                board[r][c] = slot++;
+            }
+        }
+    }
+
+    public void printBoard() {
+        System.out.println();
+        for (int r = 0; r < BOARD_SIZE; r++) {
+            System.out.printf(" %c | %c | %c %n", board[r][0], board[r][1], board[r][2]);
+            if (r < BOARD_SIZE - 1) {
+                System.out.println("---+---+---");
+            }
+        }
+        System.out.println();
+    }
+
+    private boolean isSlotAvailable(int row, int col) {
+        return board[row][col] != 'X' && board[row][col] != 'O';
+    }
+
+    private boolean checkWin() {
+        for (int i = 0; i < BOARD_SIZE; i++) {
+            // Check rows and columns
+            if ((board[i][0] == currentPlayer && board[i][1] == currentPlayer && board[i][2] == currentPlayer) ||
+                (board[0][i] == currentPlayer && board[1][i] == currentPlayer && board[2][i] == currentPlayer)) {
+                return true;
+            }
+        }
+        // Check diagonals
+        return (board[0][0] == currentPlayer && board[1][1] == currentPlayer && board[2][2] == currentPlayer) ||
+               (board[0][2] == currentPlayer && board[1][1] == currentPlayer && board[2][0] == currentPlayer);
+    }
+
+    private void switchPlayer() {
+        currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
     }
 
     public void play() {
         try (Scanner scanner = new Scanner(System.in)) {
-            int moves = 0;
+            System.out.println("=== 2D Tic-Tac-Toe ===");
+            System.out.println("Enter a slot number (1-9) to place your mark, or 'q' to quit.");
+            printBoard();
 
-            while (moves < MAX_MOVES) {
-                printBoard();
-                System.out.print("Player " + currentPlayer + ", enter a slot (1-" + MAX_MOVES + ") or 'q' to quit: ");
-
+            while (moveCount < MAX_MOVES) {
+                System.out.print("Player " + currentPlayer + ", enter your move (1-9 or 'q'): ");
+                
                 if (!scanner.hasNextLine()) {
-                    System.out.println("\nInput stream ended. Exiting game.");
+                    System.out.println("\nInput stream closed (EOF). Exiting game.");
                     return;
                 }
-
+                
                 String input = scanner.nextLine().trim();
+
                 if (input.equalsIgnoreCase("q")) {
-                    System.out.println("Player " + currentPlayer + " quit the game.");
+                    System.out.println("Player " + currentPlayer + " quit the game. Goodbye!");
                     return;
                 }
 
@@ -39,69 +81,45 @@ public class TicTacToe {
                 try {
                     slot = Integer.parseInt(input);
                 } catch (NumberFormatException e) {
-                    System.out.println("Invalid input. Enter a number (1-" + MAX_MOVES + ") or 'q' to quit.");
+                    System.out.println("Invalid input. Please enter a number between 1 and 9, or 'q' to quit.");
                     continue;
                 }
 
                 if (slot < 1 || slot > MAX_MOVES) {
-                    System.out.println("Out of range. Choose 1-" + MAX_MOVES + ".");
+                    System.out.println("Out of range. Choose an open slot from 1 to 9.");
                     continue;
                 }
 
-                int row = (slot - 1) / BOARD_SIZE;
-                int col = (slot - 1) % BOARD_SIZE;
+                int index = slot - 1;
+                int row = index / BOARD_SIZE;
+                int col = index % BOARD_SIZE;
 
-                if (!isEmptyCell(board[row][col])) {
-                    System.out.println("Slot already taken. Try again.");
+                if (!isSlotAvailable(row, col)) {
+                    System.out.println("Slot " + slot + " is already taken. Choose another slot.");
                     continue;
                 }
 
                 board[row][col] = currentPlayer;
-                moves++;
+                moveCount++;
+                printBoard();
 
                 if (checkWin()) {
-                    printBoard();
                     System.out.println("Player " + currentPlayer + " wins!");
                     return;
                 }
 
-                currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
-            }
+                if (moveCount == MAX_MOVES) {
+                    System.out.println("It's a draw!");
+                    return;
+                }
 
-            printBoard();
-            System.out.println("It's a draw!");
-        }
-    }
-
-    private boolean isEmptyCell(char cell) {
-        return Character.isDigit(cell);
-    }
-
-    private boolean checkWin() {
-        for (int i = 0; i < BOARD_SIZE; i++) {
-            if (isWinningLine(board[i][0], board[i][1], board[i][2]) ||
-                isWinningLine(board[0][i], board[1][i], board[2][i])) {
-                return true;
-            }
-        }
-        return isWinningLine(board[0][0], board[1][1], board[2][2]) ||
-               isWinningLine(board[0][2], board[1][1], board[2][0]);
-    }
-
-    private boolean isWinningLine(char a, char b, char c) {
-        return a == currentPlayer && b == currentPlayer && c == currentPlayer;
-    }
-
-    private void printBoard() {
-        for (int r = 0; r < BOARD_SIZE; r++) {
-            System.out.println(" " + board[r][0] + " | " + board[r][1] + " | " + board[r][2]);
-            if (r < BOARD_SIZE - 1) {
-                System.out.println("---+---+---");
+                switchPlayer();
             }
         }
     }
 
     public static void main(String[] args) {
-        new TicTacToe().play();
+        TicTacToe2D game = new TicTacToe2D();
+        game.play();
     }
 }
