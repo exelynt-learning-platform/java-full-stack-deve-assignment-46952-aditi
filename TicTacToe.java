@@ -17,47 +17,50 @@ public class TicTacToe {
     }
 
     public void play() {
-        Scanner scanner = new Scanner(System.in);
-        int moves = 0;
+        try (Scanner scanner = new Scanner(System.in)) {
+            int moves = 0;
 
-        while (moves < MAX_MOVES) {
-            printBoard();
-            System.out.print("Player " + currentPlayer + ", enter a slot (1-" + MAX_MOVES + "): ");
-
-            if (!scanner.hasNextInt()) {
-                System.out.println("Invalid input. Enter a number.");
-                scanner.next();
-                continue;
-            }
-
-            int slot = scanner.nextInt();
-            if (slot < 1 || slot > MAX_MOVES) {
-                System.out.println("Out of range. Choose 1-" + MAX_MOVES + ".");
-                continue;
-            }
-
-            int row = (slot - 1) / BOARD_SIZE;
-            int col = (slot - 1) % BOARD_SIZE;
-
-            if (!isEmptyCell(board[row][col])) {
-                System.out.println("Slot already taken. Try again.");
-                continue;
-            }
-
-            board[row][col] = currentPlayer;
-            moves++;
-
-            if (checkWin()) {
+            while (moves < MAX_MOVES) {
                 printBoard();
-                System.out.println("Player " + currentPlayer + " wins!");
-                return;
+                System.out.print("Player " + currentPlayer + ", enter a slot (1-" + MAX_MOVES + "): ");
+
+                if (!scanner.hasNextInt()) {
+                    System.out.println("Invalid input. Enter a number.");
+                    scanner.nextLine();
+                    continue;
+                }
+
+                int slot = scanner.nextInt();
+                scanner.nextLine();
+
+                if (slot < 1 || slot > MAX_MOVES) {
+                    System.out.println("Out of range. Choose 1-" + MAX_MOVES + ".");
+                    continue;
+                }
+
+                int row = (slot - 1) / BOARD_SIZE;
+                int col = (slot - 1) % BOARD_SIZE;
+
+                if (!isEmptyCell(board[row][col])) {
+                    System.out.println("Slot already taken. Try again.");
+                    continue;
+                }
+
+                board[row][col] = currentPlayer;
+                moves++;
+
+                if (checkWin()) {
+                    printBoard();
+                    System.out.println("Player " + currentPlayer + " wins!");
+                    return;
+                }
+
+                currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
             }
 
-            currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
+            printBoard();
+            System.out.println("It's a draw!");
         }
-
-        printBoard();
-        System.out.println("It's a draw!");
     }
 
     private boolean isEmptyCell(char cell) {
