@@ -8,13 +8,44 @@ public class TicTacToe2D {
     };
     private static char player = 'X';
 
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        int moves = 0;
+    private final char[][] board;
+    private char currentPlayer;
 
-        while (moves < 9) {
-            printBoard();
-            System.out.print("Player " + player + ", choose a slot (1-9): ");
+    public TicTacToe() {
+        this.board = new char[][] {
+            {'1', '2', '3'},
+            {'4', '5', '6'},
+            {'7', '8', '9'}
+        };
+        this.currentPlayer = 'X';
+    }
+
+    public void play() {
+        try (Scanner scanner = new Scanner(System.in)) {
+            int moves = 0;
+
+            while (moves < MAX_MOVES) {
+                printBoard();
+                System.out.print("Player " + currentPlayer + ", enter a slot (1-" + MAX_MOVES + ") or 'q' to quit: ");
+
+                if (!scanner.hasNextLine()) {
+                    System.out.println("\nInput stream ended. Exiting game.");
+                    return;
+                }
+
+                String input = scanner.nextLine().trim();
+                if (input.equalsIgnoreCase("q")) {
+                    System.out.println("Player " + currentPlayer + " quit the game.");
+                    return;
+                }
+
+                int slot;
+                try {
+                    slot = Integer.parseInt(input);
+                } catch (NumberFormatException e) {
+                    System.out.println("Invalid input. Enter a number (1-" + MAX_MOVES + ") or 'q' to quit.");
+                    continue;
+                }
 
             if (!scanner.hasNextInt()) {
                 System.out.println("Invalid input. Enter a number (1-9).");
@@ -67,11 +98,16 @@ public class TicTacToe2D {
                (board[0][2] == player && board[1][1] == player && board[2][0] == player);
     }
 
-    private static void printBoard() {
-        System.out.println();
-        for (int r = 0; r < 3; r++) {
+    private boolean isWinningLine(char a, char b, char c) {
+        return a == currentPlayer && b == currentPlayer && c == currentPlayer;
+    }
+
+    private void printBoard() {
+        for (int r = 0; r < BOARD_SIZE; r++) {
             System.out.println(" " + board[r][0] + " | " + board[r][1] + " | " + board[r][2]);
-            if (r < 2) System.out.println("---+---+---");
+            if (r < BOARD_SIZE - 1) {
+                System.out.println("---+---+---");
+            }
         }
         System.out.println();
     }
