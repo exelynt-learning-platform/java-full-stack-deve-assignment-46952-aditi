@@ -1,8 +1,12 @@
 import java.util.Scanner;
 
-public class TicTacToe {
-    private static final int BOARD_SIZE = 3;
-    private static final int MAX_MOVES = BOARD_SIZE * BOARD_SIZE;
+public class TicTacToe2D {
+    private static final char[][] board = {
+        {'1', '2', '3'},
+        {'4', '5', '6'},
+        {'7', '8', '9'}
+    };
+    private static char player = 'X';
 
     private final char[][] board;
     private char currentPlayer;
