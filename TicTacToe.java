@@ -1,86 +1,91 @@
 import java.util.Scanner;
 
 public class TicTacToe {
-    static char[][] board = {
-        {'1', '2', '3'},
-        {'4', '5', '6'},
-        {'7', '8', '9'}
-    };
-    static char currentPlayer = 'X';
+    private static final int BOARD_SIZE = 3;
+    private static final int MAX_MOVES = BOARD_SIZE * BOARD_SIZE;
 
-    public static void main(String[] args) {
+    private final char[][] board;
+    private char currentPlayer;
+
+    public TicTacToe() {
+        this.board = new char[][] {
+            {'1', '2', '3'},
+            {'4', '5', '6'},
+            {'7', '8', '9'}
+        };
+        this.currentPlayer = 'X';
+    }
+
+    public void play() {
         Scanner scanner = new Scanner(System.in);
-        boolean gameEnded = false;
         int moves = 0;
 
-        System.out.println("=== JAVA TIC-TAC-TOE ===");
-
-        while (!gameEnded) {
+        while (moves < MAX_MOVES) {
             printBoard();
-            System.out.print("Player " + currentPlayer + ", enter a slot number (1-9): ");
-            
+            System.out.print("Player " + currentPlayer + ", enter a slot (1-" + MAX_MOVES + "): ");
+
             if (!scanner.hasNextInt()) {
-                System.out.println("Invalid input! Enter a number between 1 and 9.");
+                System.out.println("Invalid input. Enter a number.");
                 scanner.next();
                 continue;
             }
 
             int slot = scanner.nextInt();
-
-            if (slot < 1 || slot > 9) {
-                System.out.println("Invalid slot! Choose between 1 and 9.");
+            if (slot < 1 || slot > MAX_MOVES) {
+                System.out.println("Out of range. Choose 1-" + MAX_MOVES + ".");
                 continue;
             }
 
-            // Convert slot (1-9) to 2D array row and column
-            int row = (slot - 1) / 3;
-            int col = (slot - 1) % 3;
+            int row = (slot - 1) / BOARD_SIZE;
+            int col = (slot - 1) % BOARD_SIZE;
 
-            if (board[row][col] == 'X' || board[row][col] == 'O') {
-                System.out.println("Slot already taken! Try another one.");
+            if (!isEmptyCell(board[row][col])) {
+                System.out.println("Slot already taken. Try again.");
                 continue;
             }
 
-            // Place the mark
             board[row][col] = currentPlayer;
             moves++;
 
-            // Check win or draw
             if (checkWin()) {
                 printBoard();
-                System.out.println("🎉 Player " + currentPlayer + " wins!");
-                gameEnded = true;
-            } else if (moves == 9) {
-                printBoard();
-                System.out.println("🤝 It's a draw!");
-                gameEnded = true;
-            } else {
-                // Switch turns
-                currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
+                System.out.println("Player " + currentPlayer + " wins!");
+                return;
+            }
+
+            currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
+        }
+
+        printBoard();
+        System.out.println("It's a draw!");
+    }
+
+    private boolean isEmptyCell(char cell) {
+        return Character.isDigit(cell);
+    }
+
+    private boolean checkWin() {
+        for (int i = 0; i < BOARD_SIZE; i++) {
+            if (isWinningLine(board[i][0], board[i][1], board[i][2]) ||
+                isWinningLine(board[0][i], board[1][i], board[2][i])) {
+                return true;
             }
         }
-        scanner.close();
+        return isWinningLine(board[0][0], board[1][1], board[2][2]) ||
+               isWinningLine(board[0][2], board[1][1], board[2][0]);
     }
 
-    static void printBoard() {
-        System.out.println();
-        for (int i = 0; i < 3; i++) {
-            System.out.println(" " + board[i][0] + " | " + board[i][1] + " | " + board[i][2]);
-            if (i < 2) System.out.println("---+---+---");
-        }
-        System.out.println();
+    private boolean isWinningLine(char a, char b, char c) {
+        return a == currentPlayer && b == currentPlayer && c == currentPlayer;
     }
 
-    static boolean checkWin() {
-        // Check rows and columns
-        for (int i = 0; i < 3; i++) {
-            if (board[i][0] == currentPlayer && board[i][1] == currentPlayer && board[i][2] == currentPlayer) return true;
-            if (board[0][i] == currentPlayer && board[1][i] == currentPlayer && board[2][i] == currentPlayer) return true;
+    private void printBoard() {
+        for (char[] row : board) {
+            System.out.println(" " + row[0] + " | " + row[1] + " | " + row[2]);
         }
-        // Check diagonals
-        if (board[0][0] == currentPlayer && board[1][1] == currentPlayer && board[2][2] == currentPlayer) return true;
-        if (board[0][2] == currentPlayer && board[1][1] == currentPlayer && board[2][0] == currentPlayer) return true;
+    }
 
-        return false;
+    public static void main(String[] args) {
+        new TicTacToe().play();
     }
 }
