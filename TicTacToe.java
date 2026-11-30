@@ -64,13 +64,13 @@ public class TicTacToe {
 
             while (moveCount < MAX_MOVES) {
                 System.out.print("Player " + currentPlayer + ", enter your move (1-9 or 'q'): ");
-                
+
                 // Handle EOF (e.g., Ctrl+D / Ctrl+Z or closed input stream)
                 if (!scanner.hasNextLine()) {
                     System.out.println("\nInput stream closed (EOF). Exiting game.");
                     return;
                 }
-                
+
                 String input = scanner.nextLine().trim();
 
                 // Handle quit option
