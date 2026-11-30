@@ -54,14 +54,14 @@ git push -u origin feature-2
 ```bash
 # Navigate outside the original repository folder and clone into a new directory
 cd ..
-git clone https://github.com assignment-clone-2
-cd assignment-clone-2
+git clone https://github.com one-clone-2
+cd one-clone-2
 
 # Switch to the assignment branch, make an edit, commit, and push
 git checkout github-remote-repositories-week1-41
-echo "Verified remote clone, edit, and push workflow." >> README.md
-git add README.md
-git commit -m "docs: update README from secondary cloned folder"
+echo "Update from second cloned folder" >> notes.txt
+git add notes.txt
+git commit -m "docs: add notes from cloned folder"
 git push origin github-remote-repositories-week1-41
 ```
 
@@ -78,5 +78,5 @@ git pull origin github-remote-repositories-week1-41
 ## Commit History Summary
 - `feat: add TicTacToe game with input validation and win detection`
 - `fix: handle EOF input stream, add quit option ('q'), and format board grid`
-- `docs: update README from secondary cloned folder`
-- `docs: document remote workflow, branches, and commit messages in README`
+- `docs: add notes from cloned folder`
+- `docs: document remote workflow, branches, and commit messages in README-TTT.md`
