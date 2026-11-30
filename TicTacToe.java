@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class TicTacToe2D {
+public class TicTacToe {
     private static final int BOARD_SIZE = 3;
     private static final int MAX_MOVES = 9;
 
@@ -8,7 +8,7 @@ public class TicTacToe2D {
     private char currentPlayer;
     private int moveCount;
 
-    public TicTacToe2D() {
+    public TicTacToe() {
         board = new char[BOARD_SIZE][BOARD_SIZE];
         currentPlayer = 'X';
         moveCount = 0;
@@ -58,13 +58,14 @@ public class TicTacToe2D {
 
     public void play() {
         try (Scanner scanner = new Scanner(System.in)) {
-            System.out.println("=== 2D Tic-Tac-Toe ===");
+            System.out.println("=== Tic-Tac-Toe ===");
             System.out.println("Enter a slot number (1-9) to place your mark, or 'q' to quit.");
             printBoard();
 
             while (moveCount < MAX_MOVES) {
                 System.out.print("Player " + currentPlayer + ", enter your move (1-9 or 'q'): ");
                 
+                // Handle EOF (e.g., Ctrl+D / Ctrl+Z or closed input stream)
                 if (!scanner.hasNextLine()) {
                     System.out.println("\nInput stream closed (EOF). Exiting game.");
                     return;
@@ -72,11 +73,13 @@ public class TicTacToe2D {
                 
                 String input = scanner.nextLine().trim();
 
+                // Handle quit option
                 if (input.equalsIgnoreCase("q")) {
                     System.out.println("Player " + currentPlayer + " quit the game. Goodbye!");
                     return;
                 }
 
+                // Validate numeric input
                 int slot;
                 try {
                     slot = Integer.parseInt(input);
@@ -85,20 +88,24 @@ public class TicTacToe2D {
                     continue;
                 }
 
+                // Validate range
                 if (slot < 1 || slot > MAX_MOVES) {
                     System.out.println("Out of range. Choose an open slot from 1 to 9.");
                     continue;
                 }
 
+                // Map 1-9 to 0-indexed row and column
                 int index = slot - 1;
                 int row = index / BOARD_SIZE;
                 int col = index % BOARD_SIZE;
 
+                // Validate availability
                 if (!isSlotAvailable(row, col)) {
                     System.out.println("Slot " + slot + " is already taken. Choose another slot.");
                     continue;
                 }
 
+                // Place mark and update game state
                 board[row][col] = currentPlayer;
                 moveCount++;
                 printBoard();
@@ -119,7 +126,7 @@ public class TicTacToe2D {
     }
 
     public static void main(String[] args) {
-        TicTacToe2D game = new TicTacToe2D();
+        TicTacToe game = new TicTacToe();
         game.play();
     }
 }
